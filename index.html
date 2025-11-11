@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хөрөнгө оруулалтын багцууд</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 165, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 215, 0, 0.03) 2px,
+                rgba(255, 215, 0, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0; 
+                transform: translateY(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.7)); }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #FFA500;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            margin: 50px 0 30px 0;
+            text-align: center;
+            color: #FFD700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            box-shadow: 0 0 10px #FFD700;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .package-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .package-card:hover::before {
+            left: 100%;
+        }
+
+        .package-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            box-shadow: 0 0 15px #FFD700;
+        }
+
+        .package-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: rgba(255, 215, 0, 0.7);
+            box-shadow: 
+                0 25px 70px rgba(255, 215, 0, 0.4),
+                0 0 50px rgba(255, 215, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+        }
+
+        .package-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .package-name {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #FFD700;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .package-info {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border-left: 4px solid #FFD700;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .info-label {
+            font-size: 1.05em;
+            color: #FFA500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .investment-value {
+            color: #FF6B6B;
+        }
+
+        .return-value {
+            color: #51CF66;
+        }
+
+        .duration {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000000;
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 1.15em;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .duration:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .vip-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000000;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            font-weight: bold;
+            letter-spacing: 3px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5); }
+            50% { transform: scale(1.08); box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8); }
+        }
+
+        .roi-badge {
+            display: inline-block;
+            background: rgba(81, 207, 102, 0.2);
+            color: #51CF66;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 12px;
+            border: 2px solid #51CF66;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(81, 207, 102, 0.3);
+        }
+
+        .testimonials-section {
+            margin-top: 80px;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 165, 0, 0.05));
+            border-radius: 30px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: #FFD700;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .testimonials-slider {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        .testimonials-track {
+            animation: scroll 25s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .testimonial {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .testimonial:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            flex-shrink: 0;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .testimonial-content {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-text {
+            color: #ffffff;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        .testimonial-amount {
+            color: #51CF66;
+            font-weight: bold;
+            font-size: 1.3em;
+            text-shadow: 0 0 10px rgba(81, 207, 102, 0.5);
+        }
+
+        .testimonial-time {
+            color: #FFA500;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .warning {
+            color: #FFA500;
+            font-size: 0.95em;
+            margin-top: 15px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card {
+                padding: 30px;
+            }
+
+            .package-icon {
+                font-size: 3em;
+            }
+
+            .testimonials-title {
+                font-size: 1.8em;
+            }
+
+            .testimonial {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .package-name {
+                font-size: 1.5em;
+            }
+
+            .info-value {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⭐ ХӨРӨНГӨ ОРУУЛАЛТЫН БАГЦУУД</h1>
+            <p class="subtitle">Таны ирээдүйн хөрөнгө оруулалт</p>
+        </header>
+
+        <div class="section-title">🌟 Стандарт багцууд</div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-icon">💎</div>
+                <h2 class="package-name">Diamond багц</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">130,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">900,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 692%</div>
+                <div class="duration">⏱️ Хугацаа: 2 цаг</div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-icon">🏆</div>
+                <h2 class="package-name">Gold багц</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">210,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">1,600,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 762%</div>
+                <div class="duration">⏱️ Хугацаа: 2 цаг</div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-icon">🥈</div>
+                <h2 class="package-name">Platinum багц</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">250,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">2,000,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 800%</div>
+                <div class="duration">⏱️ Хугацаа: 2 цаг</div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-icon">👪</div>
+                <h2 class="package-name">Family багц</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">350,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">3,000,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 857%</div>
+                <div class="duration">⏱️ Хугацаа: 2 цаг</div>
+            </div>
+        </div>
+
+        <div class="section-title">👑 VIP Онцгой багцууд</div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <span class="vip-badge">VIP</span>
+                <div class="package-icon">✨</div>
+                <h2 class="package-name">VIP Essential</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">180,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">9,000,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 4900%</div>
+                <div class="duration">⏱️ Хугацаа: 24 цаг</div>
+            </div>
+
+            <div class="package-card">
+                <span class="vip-badge">VIP</span>
+                <div class="package-icon">🌟</div>
+                <h2 class="package-name">VIP Premium</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">250,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">15,000,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 5900%</div>
+                <div class="duration">⏱️ Хугацаа: 24 цаг</div>
+            </div>
+
+            <div class="package-card">
+                <span class="vip-badge">VIP</span>
+                <div class="package-icon">👑</div>
+                <h2 class="package-name">VIP Elite</h2>
+                <div class="package-info">
+                    <div class="info-row">
+                        <span class="info-label">📥 Хөрөнгө оруулалт:</span>
+                        <span class="info-value investment-value">550,000₮</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📈 Авах боломжтой:</span>
+                        <span class="info-value return-value">25,000,000₮</span>
+                    </div>
+                </div>
+                <div class="roi-badge">⚡ Өгөөж: 4445%</div>
+                <div class="duration">⏱️ Хугацаа: 24 цаг</div>
+            </div>
+        </div>
+
+        <div class="testimonials-section">
+            <h2 class="testimonials-title">💬 Бидний амжилттай харилцагчид</h2>
+            <div class="testimonials-slider">
+                <div class="testimonials-track">
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👨</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Бат</div>
+                            <div class="testimonial-text">Өнөөдөр <span class="testimonial-amount">9,000,000₮</span> хүлээн авлаа! Гайхалтай боломж!</div>
+                            <div class="testimonial-time">⏰ 2 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👩</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Сарангэрэл</div>
+                            <div class="testimonial-text">VIP Premium багцаар <span class="testimonial-amount">15,000,000₮</span> олсон байна! Баярлалаа!</div>
+                            <div class="testimonial-time">⏰ 5 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👨</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Болд</div>
+                            <div class="testimonial-text">Family багцаар <span class="testimonial-amount">3,000,000₮</span> авлаа. Гэр бүлдээ баяр хүргэлээ!</div>
+                            <div class="testimonial-time">⏰ 1 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👩</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Цэцэгмаа</div>
+                            <div class="testimonial-text">VIP Elite багц дээр итгэж <span class="testimonial-amount">25,000,000₮</span> хүлээн авлаа!</div>
+                            <div class="testimonial-time">⏰ 4 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👨</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Өсөх</div>
+                            <div class="testimonial-text">Gold багцаар <span class="testimonial-amount">1,600,000₮</span> авсан. Дараагийн удаа VIP сонгоно!</div>
+                            <div class="testimonial-time">⏰ 3 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👩</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Алтанцэцэг</div>
+                            <div class="testimonial-text">Diamond багц эхлүүлсэн, <span class="testimonial-amount">900,000₮</span> ирлээ. Гайхалтай!</div>
+                            <div class="testimonial-time">⏰ 30 минутын өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👨</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Ганбат</div>
+                            <div class="testimonial-text">VIP Essential-ээр <span class="testimonial-amount">9,000,000₮</span> авсан. Найз нартаа зөвлөж байна!</div>
+                            <div class="testimonial-time">⏰ 6 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👩</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Насанбуян</div>
+                            <div class="testimonial-text">Platinum багц сайхан ажиллалаа! <span class="testimonial-amount">2,000,000₮</span> орлого авлаа!</div>
+                            <div class="testimonial-time">⏰ 2 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <!-- Дахин давтах -->
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👨</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Бат</div>
+                            <div class="testimonial-text">Өнөөдөр <span class="testimonial-amount">9,000,000₮</span> хүлээн авлаа! Гайхалтай боломж!</div>
+                            <div class="testimonial-time">⏰ 2 цагийн өмнө</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-avatar">👩</div>
+                        <div class="testimonial-content">
+                            <div class="testimonial-name">Сарангэрэл</div>
+                            <div class="testimonial-text">VIP Premium багцаар <span class="testimonial-amount">15,000,000₮</span> олсон байна! Баярлалаа!</div>
+                            <div class="testimonial-time">⏰ 5 цагийн өмнө</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="color: #FFD700; font-size: 1.2em; margin-bottom: 15px; font-weight: bold;">
+            
+            </p>
+            <p class="warning">
+                ⚠️ Хөрөнгө оруулалт нь эрсдэлтэй байдаг. Хөрөнгө оруулахаасаа өмнө анхааралтай судалж үзнэ үү.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
